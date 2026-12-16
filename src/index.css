@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+    color: #000000;
+    font-family: var(--font-sans);
+  }
+
+  body {
+    margin: 0;
+    overflow-x: clip;
+  }
+}
+
+/* Bold black-and-white chessboard square grid */
+.chessboard-grid {
+  background-color: #ffffff;
+  background-image: conic-gradient(
+    #000000 90deg,
+    #ffffff 90deg 180deg,
+    #000000 180deg 270deg,
+    #ffffff 270deg
+  );
+  background-size: 96px 96px;
+}
+
+@media (min-width: 768px) {
+  .chessboard-grid {
+    background-size: 144px 144px;
+  }
+}
+
+/* Exact 24px tile (two 12px rows) for crisp hero-to-chessboard border strip */
+.chessboard-strip {
+  background-color: #ffffff;
+  background-image: conic-gradient(
+    #000000 90deg,
+    #ffffff 90deg 180deg,
+    #000000 180deg 270deg,
+    #ffffff 270deg
+  );
+  background-size: 24px 24px;
+}
+
+/* Alternating left/right side scroll-reveal animations (re-triggers on scroll up & down) */
+.scroll-slide-left {
+  opacity: 0;
+  transform: translate3d(-44px, 0, 0);
+  transition:
+    opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.scroll-slide-right {
+  opacity: 0;
+  transform: translate3d(44px, 0, 0);
+  transition:
+    opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.scroll-slide-left[data-visible="true"],
+.scroll-slide-right[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .scroll-slide-left,
+  .scroll-slide-right {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
